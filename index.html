@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خالد ياسر — بورتفوليو</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <div class="orbit-system" aria-label="قائمة التنقل الدائرية">
+      <div class="orbit-ring"></div>
+
+      <div class="center-profile">
+        <img src="profile.jpg" alt="الصورة الشخصية لخالد ياسر" />
+        <div class="profile-caption">
+          <h1>خالد ياسر</h1>
+          <p>مطور واجهات وتحليل بيانات</p>
+        </div>
+      </div>
+
+      <nav class="orbit-nav">
+        <button class="orbit-node node-1 active" data-section="about" type="button">عني</button>
+        <button class="orbit-node node-2" data-section="skills" type="button">المهارات</button>
+        <button class="orbit-node node-3" data-section="projects" type="button">المشاريع</button>
+        <button class="orbit-node node-4" data-section="contact" type="button">تواصل</button>
+      </nav>
+    </div>
+
+    <section class="info-panel" id="info-panel" aria-live="polite">
+      <h2 id="panel-title">عني</h2>
+      <p id="panel-text">
+        أعمل في تشغيل معدات المناولة بالموانئ وأطوّر حلول برمجية ولوحات بيانات تفاعلية باستخدام Python وPower BI وتقنيات الويب.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const sections = {
+      about: {
+        title: "عني",
+        text: "أعمل في تشغيل معدات المناولة بالموانئ وأطوّر حلول برمجية ولوحات بيانات تفاعلية باستخدام Python وPower BI وتقنيات الويب."
+      },
+      skills: {
+        title: "المهارات",
+        text: "HTML, CSS, JavaScript, Flutter, Python, SimPy, Three.js, Power BI وتحليل البيانات التشغيلية."
+      },
+      projects: {
+        title: "المشاريع",
+        text: "محاكاة ثلاثية الأبعاد لعمليات الموانئ، لوحات متابعة الأوناش، وتطبيقات تقارير عمل متعددة المنصات."
+      },
+      contact: {
+        title: "تواصل معي",
+        text: "يمكنك إضافة بريدك الإلكتروني أو رابط GitHub وLinkedIn هنا لتسهيل التواصل المباشر."
+      }
+    };
+
+    const nodes = document.querySelectorAll(".orbit-node");
+    const titleEl = document.getElementById("panel-title");
+    const textEl = document.getElementById("panel-text");
+
+    nodes.forEach((node) => {
+      node.addEventListener("click", () => {
+        nodes.forEach((n) => n.classList.remove("active"));
+        node.classList.add("active");
+
+        const key = node.dataset.section;
+        titleEl.textContent = sections[key].title;
+        textEl.textContent = sections[key].text;
+      });
+    });
+  </script>
+</body>
+</html>
